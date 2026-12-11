@@ -1,6 +1,6 @@
 {
   "family": "kppp",
-  "about": "Example family: books.toscrape.com (a public site made for scraping practice). Copy this repo and change it.",
+  "about": "Karnataka tenders: KPPP (kppp.karnataka.gov.in, from May 2023, public JSON API) and the old eProcurement portal (eproc.karnataka.gov.in, 2007 to May 2023). Selected bids (winner, awarded value). No login.",
   "setup": [
     "pip install -r requirements.txt"
   ],
@@ -8,6 +8,10 @@
     "crawl": [
       "python",
       "crawl.py"
+    ],
+    "eproc": [
+      "python",
+      "crawl_eproc.py"
     ]
   }
 }

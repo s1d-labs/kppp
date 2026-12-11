@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd" >
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="CACHE-CONTROL" content="NO-CACHE" />
+<meta http-equiv="PRAGMA" content="NO-CACHE" />
+<title>eProcurement</title>
+<link href="/eprocurement/stylesheet/theme_blue.css" rel="stylesheet" type="text/css" />
+
+</head>
+<body leftmargin="0" topmargin="0" marginheight="0" marginwidth="0">
+<script src="/eprocurement/jsf/js/eProc.js" language="javascript"><!--
+
+//--></script>
+<noscript>
+				<meta http-equiv="refresh" content="0; url=/eprocurement/FailedReferrerCheck.seam" />
+		</noscript>
+		<div class="layer" id="layer"></div>
+		<div>
+<table border="0" cellspacing="0" cellpadding="0" width="100%" align="center">
+	<tr valign="top">
+		<td>
+	<!--<table height="102px" width="100%" border="0" bgcolor="#003A43"
+	 cellpadding="0" cellspacing="0" style="background-image: url(/eprocurement/images/tobbanner-eproc-common-blue.jpg); background-repeat: no-repeat; background-position: center;">
+	<tr>
+		<td>&#160;</td>
+	</tr>
+</table>-->
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+              <tr>
+                <td bgcolor="#0099CC"><img src="/eprocurement/images/logo_proc.jpg" width="470" height="90" /></td>
+                <td width="250"><img src="/eprocurement/images/logo_karnataka_gov.gif" width="250" height="90" /></td>
+              </tr>
+            </table></td>
+	</tr>
+	<tr valign="top">
+		<td><form id="navigationBar:nav" name="navigationBar:nav" method="post" action="/eprocurement/common/cit_tender_selected_bids.seam" enctype="application/x-www-form-urlencoded" style="margin-bottom: 0; margin-top:0">
+		<table border="0" width="100%" cellpadding="0" cellspacing="0">
+			<tr class="topNav">
+				<td width="10%"></td>
+				
+				<td width="10%">&#160;</td>
+				<td width="10%">&#160;</td>
+				
+ 				
+				<td align="center" width="10%">&#160;</td>
+				
+				<td align="left" Width="10%">
+				</td>
+				
+				<td width="10%"></td>
+
+				
+				<td width="10%"> </td>
+
+				<td width="10%"><input id="navigationBar:nav:cmdThemeSelect" name="navigationBar:nav:cmdThemeSelect" type="submit" value="" onclick="clear_navigationBar_3Anav();" style="visibility:hidden" /><select name="navigationBar:nav:_id18" size="1" class="listbox" onchange="document.getElementById('navigationBar:nav:cmdThemeSelect').click();">	<option value="Blue" selected="selected">Blue</option></select> </td>
+
+
+				<td align="center" width="10%"><input id="navigationBar:nav:cmdChange" name="navigationBar:nav:cmdChange" type="submit" value="" onclick="clear_navigationBar_3Anav();" style="visibility:hidden" /><select name="navigationBar:nav:_id21" size="1" class="listbox" onchange="document.getElementById('navigationBar:nav:cmdChange').click();">	<option value="en" selected="selected">English</option>	<option value="kn">&#3221;&#3240;&#3277;&#3240;&#3233;</option></select></td>
+
+
+				<td align="center" width="10%"><a id="navigationBar:nav:_id25" name="navigationBar:nav:_id25" href="/eprocurement/login.seam">
+					<span class="navigationLink"> Login</span></a></td>
+			</tr>
+		</table><input type="hidden" name="navigationBar:nav_SUBMIT" value="1" /><input type="hidden" name="jsf_sequence" value="6" /><input type="hidden" name="navigationBar:nav:_link_hidden_" /><script type="text/javascript"><!--
+function clear_navigationBar_3Anav() {
+  var f = document.forms['navigationBar:nav'];
+  f.elements['navigationBar:nav:_link_hidden_'].value='';
+  f.target='';
+}
+clear_navigationBar_3Anav();
+//--></script></form></td>
+	</tr>
+	<tr valign="top" height="600px">
+		<td><form id="_id29" name="_id29" method="post" action="/eprocurement/common/cit_tender_selected_bids.seam" enctype="multipart/form-data">
+			
+				<table border="0" cellspacing="0" cellpadding="0" width="95%" align="center">
+					<tr>
+						<td align="center">
+						
+							<table border="0" cellspacing="2" cellpadding="0" width="100%" align="center">
+								<tr class="robg1">
+									<td align="center" class="pageHeading">Bid Evaluation Results </td>
+								</tr>
+							</table>
+			
+							<table border="0" cellspacing="2" cellpadding="0" width="100%" align="center">
+								<tr class="robg1">
+									<td align="left" colspan="4" class="subHeading">Tender Details</td>
+								</tr>
+								<tr>
+									<td align="right" class="robg1" width="20%">Tender No. :</td>
+									<td align="left" class="robg1" width="30%"><span id="_id29:tenderNumber"></span></td>
+			
+									<td align="right" class="robg1" width="20%">Tender Title :</td>
+									<td align="left" class="robg1" width="30%"><span id="_id29:tenderTitle"></span></td>
+								</tr>
+								<tr>
+									<td align="right" class="robg1">Department :</td>
+									<td align="left" class="robg1"><span id="_id29:deptName"></span></td>
+			
+									<td align="right" class="robg1">All Items Mandatory Yes/No:</td>
+									<td align="left" class="robg1"><span id="_id29:allItemsMandatoryYn">No</span></td>
+								</tr> 
+								
+								<tr>
+									<td align="right" class="robg1">Tender Category:</td>
+									<td align="left" class="robg1"><span id="_id29:category"></span></td>
+			
+									<td align="right" class="robg1">Financial Bid Type :</td>
+									<td align="left" class="robg1"><span id="_id29:bidType"></span></td>
+								</tr>  
+							</table><span id="_id29:msgPanel"></span> 
+							<br />
+							<table border="0" cellspacing="0" cellpadding="2" width="100%" align="center">
+								<tr class="robg1">
+									<td colspan="3" align="center"><input type="button" id="_id29:_id39" onclick="location.href='/eprocurement/common/cit_tender_selected_bids.seam?actionMethod=common%2Fcit_tender_selected_bids.xhtml%3ApublishedTendersList.closeFromView&amp;conversationId=57723&amp;conversationIsLongRunning=true&amp;conversationPropagation=end'" class="button" value="Close" />&#160;
+									</td>
+								</tr> 
+								
+							</table>
+						
+						</td>
+					</tr>
+				</table><input type="hidden" name="_id29_SUBMIT" value="1" /><input type="hidden" name="jsf_sequence" value="6" /></form>
+		</td>
+	</tr>
+	<tr valign="bottom">
+		<td colspan="2" align="center">
+	<table border="0" width="100%" align="center" valign="bottom">
+		<tr valign="bottom">
+			<td valign="bottom" class="headData" align="center">This site is
+			best viewed in 1024x768 resolution.</td>
+		</tr>
+	</table></td>
+	</tr>
+</table>
+</div>
+<!-- MYFACES JAVASCRIPT -->
+
+</body>
+</html>

@@ -1,20 +1,27 @@
-"""Parsing tests on a saved page: fast, no network. Add a saved page for every layout your site has."""
+"""Parsing tests on saved API answers (no network)."""
+import json
 from pathlib import Path
 
 import crawl
 
-PAGES = Path(__file__).parent / "pages"
+P = Path(__file__).parent / "pages"
+load = lambda n: json.loads((P / n).read_text())
 
 
-def test_catalogue_page_gives_twenty_books():
-    rows = crawl.parse((PAGES / "catalogue-page-1.html").read_text(encoding="utf-8"))
-    assert len(rows) == 20
-    rid, book = rows[0]
-    assert rid == "a-light-in-the-attic_1000"                       # the site's own id: stable across runs
-    assert book["title"] == "A Light in the Attic" and book["price"] == "£51.77" and book["availability"] == "In stock"
-    assert book["url"].startswith("https://books.toscrape.com/catalogue/")
-    assert len({r for r, _ in rows}) == 20                          # no duplicate ids on a page
+def test_awarded_work_record():
+    rid, rec = crawl.build_record(load("row_awarded.json"), load("full_awarded.json"), load("bid_awarded.json"))
+    f = rec["details"]["fields"]
+    assert rid == str(load("row_awarded.json")["nitId"])
+    assert f["winner_bidder_name"] == "K E ISAQ" and f["awarded_value"] == "2,47,775"
+    assert f["tender_value"] == "2,69,890" and f["stage"] == "Awarded" and f["org_name"]
+    assert f["award_date"]
 
 
-def test_an_empty_page_gives_nothing():
-    assert crawl.parse("<html><body>No products</body></html>") == []
+def test_unawarded_has_no_winner():
+    rid, rec = crawl.build_record(load("row_published.json"), None, None)
+    f = rec["details"]["fields"]
+    assert f["winner_bidder_name"] == "" and f["awarded_value"] == ""
+
+
+def test_money_indian_grouping():
+    assert crawl.money("6506000") == "65,06,000" and crawl.money(None) == "" and crawl.money("247775.00") == "2,47,775"

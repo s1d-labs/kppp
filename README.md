@@ -1,49 +1,33 @@
-# family-template
+# kppp
 
-Start a new scraping family for the s1d-labs pool. A family is one kind of site (or one platform many sites share); the pool runs
-its code on members' GitHub Actions minutes. This template is a complete, working family for
-[books.toscrape.com](https://books.toscrape.com) (a public site made for scraping practice): copy it, then change it.
+Karnataka Public Procurement Portal (https://kppp.karnataka.gov.in): tenders and selected bids (winner and bid value).
+The portal is an Angular app over a public JSON API (`/supplier-registration-service/v1/api/portal-service`); no login, no captcha.
 
-## Make your family
+- Projects: `kppp-works`, `kppp-goods`, `kppp-services`. One queue item = one publish day (from 2023-05-20).
+- Task `crawl`: lists the day (`POST .../search-eproc-tenders`, status ALL, 100 per page), fetches `<nitId>/<cat>-tender-full-view`,
+  and for Awarded / Evaluation Completed tenders `bids/<nitId>/tender-category/<CAT>/get-selected-bid-for-lumpsum` (winner, value).
+- Record id = nitId. Fields follow the GePNIC records (`details.fields`: tender_id, tender_title, org_name, tender_value,
+  published_date, stage, winner_bidder_name, awarded_value, award_date ...).
+- Not available: the list of all bidders (only the selected bid is public), bid counts.
+- Test: `.venv/bin/python -m pytest tests`; `python crawl.py --local WORKS 05-12-2026 05-12-2026`; `scrape-check --items 2`.
 
-1. Ask the hub owner to **add the family** on [scrape.s1d.me/runners](https://scrape.s1d.me/runners) (name, what it scrapes, owner).
-   The hub creates `s1d-labs/<family>` from this template, names the family in `scrape.json`, and makes the owner admin
-   (with the GitHub account they added on home.s1d.me).
-2. Clone it: `gh repo clone s1d-labs/<family>`.
-3. In your repo:
-   - `scrape.json`: set `"family"` to the family name; list your tasks (one command each) and setup steps.
-   - `family.py`: your projects (one queue of work per site), their target hosts, the env your command needs, the queue items,
-     and the health checks.
-   - `crawl.py` (or whatever your tasks run): the scraper.
-   - `README.md`: replace this text with your family's own: what it scrapes, its projects and tasks, and how to run the check.
-     Delete `crawl.py`, `tests/pages/catalogue-page-1.html` and the example test when your own task replaces them.
-4. **Check it**: `scrape-check` in the repo (needs `pip install "scrape-hub-client @ git+https://github.com/s1d-labs/runner@sdk-stable#subdirectory=sdk"`).
-   It runs your setup and task against a local stand-in hub on 3 real items and says what works. The **check** workflow runs it
-   (and `tests/`) on every push.
-5. Run the **setup** workflow (Actions → setup → Run workflow). It registers the projects, puts them in the pool and registers
-   the health checks.
-6. The hub starts runs in members' accounts when the pool is on and there is work. Watch it on scrape.s1d.me.
+## kppp-eproc: the old eProcurement portal (2007 to 2023)
 
-## What your code gets
+Endpoint notes from Vonter/blr-tenders-bids (https://github.com/Vonter/blr-tenders-bids, ODbL); the code here is our own.
+That dataset covers 18 Bengaluru bodies; this project takes ALL departments (352 in the department list).
 
-The pool worker ([s1d-labs/runner](https://github.com/s1d-labs/runner)) checks out this repo at `main`, runs the `setup` steps from
-`scrape.json`, and for each assignment runs the task's command here with:
-
-| Variable | What |
-|---|---|
-| `SCRAPE_POOL_PROJECT` | the project to work on |
-| `SCRAPE_JOB_INDEX`, `SCRAPE_TOTAL_JOBS` | this worker's slice |
-| `SCRAPE_MAX_HOURS` | how long the command may run |
-| `SCRAPE_HUB_URL` | the hub |
-| your project's `env` | e.g. `SITE` |
-
-Use `scrape_hub_client` (`HubClient`) to claim queue items, store records, upload files and report counters. Exit when there is
-nothing left; the worker then asks the hub for the next assignment.
-
-## Rules (the full contract is in CLAUDE.md, written for people and for Claude Code)
-
-- **Be polite.** Use `hub.settings["threads"]` and `delay_ms`, idle while `hub.settings["paused"]`, and report `n_http` and
-  `t_http_s` for every request and `http_<code>` / `http_error` for failures: the hub throttles you from these.
-- **Files go through the hub** (`hub.upload_many`): it signs each upload into the family's bucket (500 GB per member) and stops at
-  the cap. Never put storage keys in this repo.
-- **Public data only**; read the site's terms first. See the team docs on home.s1d.me (Scraping rules).
+- Portal: `https://eproc.karnataka.gov.in/eprocurement/common/eproc_tenders_list.seam` (JSF / Seam form, no login, no captcha).
+  It answers from the team box and needs no Indian proxy (not tested from GitHub runners; `proxy` is None in family.py).
+- Search: status (required) plus a publish-date window; department and category are optional. We search all departments.
+  20 rows per page; `idxN` jumps to any page, so one queue item = one (status, year) slice and 10 pages (200 tenders).
+- Per tender: the details page, and for AWARDED / EVALUATION_COMPLETED / FINALIZED the Bid Evaluation Results page
+  (selected supplier and amount). The award link works once per rendered page, so the page is posted again before each award.
+  Old tenders (about 2008) give a portal error on the award page: the record is kept with `award_page: "error"`.
+- Only the selected supplier is public: no list of all bidders, no bid counts (`bidder_count` = number of selected suppliers).
+- Record id = tender number. Fields as in the KPPP records (`details.fields`), plus `selected_bids`, `sections`.
+- Size (year windows, counted 2026-12-11, `eproc_counts.json`): about 1.16 million tenders, 2007 to 2023; 5,866 queue items.
+  Statuses: Evaluation Completed 709k, Retendered 232k, No Bids 102k, Recalled 49k, Suspended 32k, Awarded 26k, Under Evaluation 11k.
+  Requests: about 1.2 million details + 2 per award page (up to 735k) = about 2.6 million. At 0.4 s per request and 2 threads
+  per worker, plan for many worker-hours.
+- Overlap: the portal runs to about May 2023, KPPP starts 2023-05-20.
+- Try: `python crawl_eproc.py --local AWARDED 01-03-2019 31-03-2019 1 1`; `scrape-check --project kppp-eproc --items 2`.
