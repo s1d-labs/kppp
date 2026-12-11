@@ -52,7 +52,7 @@ PROJECTS = [
     for slug, cat in CATEGORIES.items()
 ] + [
     {"name": f"{FAMILY}-eproc", "title": "Karnataka eProcurement (old portal, 2007-2023) tenders", "task": "eproc",
-     "target": "eproc.karnataka.gov.in", "env": {}, "probe": f"{FAMILY}:eproc.karnataka.gov.in", "proxy": None,
+     "target": "eproc.karnataka.gov.in", "env": {}, "probe": f"{FAMILY}:eproc.karnataka.gov.in", "proxy": "IN",   # GitHub runners (US IPs) get no answer; the box (DE) does: Indian proxies
      "unit_label": "200 tenders", "record_label": "tender", "items": eproc_items()}
 ]
 
