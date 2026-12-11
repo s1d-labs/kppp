@@ -9,6 +9,5 @@ for p in PROJECTS:
     register_project(p["name"], title=p["title"], unit_label=p["unit_label"], record_label=p["record_label"],
                      expected_units=len(p["items"]), expected_records=sum(i["payload"].get("expected", 0) for i in p["items"]))
     set_pool(p["name"], FAMILY, p["task"], target=p["target"], env=p["env"], probe=p["probe"],
-             proxy=p.get("proxy", "IN"), threads=2, delay_ms=300 if p["task"] == "crawl" else 400,
-             pool=p["name"] != "kppp-eproc")   # TEMPORARY: out of the pool so runs without a proxy stop
+             proxy=p.get("proxy", "IN"), threads=2, delay_ms=300 if p["task"] == "crawl" else 400)
     print(p["name"], "queue:", seed_queue(p["name"], p["items"]))
